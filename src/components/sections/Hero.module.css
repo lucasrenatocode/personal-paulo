@@ -1,0 +1,278 @@
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+/* Arte vetorial à direita, sangrando para fora da tela */
+.mediaArt {
+  position: absolute;
+  top: 0;
+  right: -6%;
+  bottom: 0;
+  width: 66%;
+  z-index: -1;
+  opacity: 0;
+  animation: media-in 1400ms var(--ease-out) 200ms both;
+}
+
+.mediaFull {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  animation: media-in 1400ms var(--ease-out) both;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+/* Quando existe foto real: escurece o lado do texto para manter a leitura */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 10, 11, 0.92) 0%, rgba(10, 10, 11, 0.6) 45%, rgba(10, 10, 11, 0.15) 100%);
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: calc(var(--header-h) + 40px) var(--gutter) 120px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(16px, 3svh, 28px);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: fade-in 700ms ease 100ms both;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, min(10vw, 17.5svh), 9.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+/* Cada linha sobe de dentro de uma máscara */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.16em 0.12em;
+  margin-block: -0.16em -0.12em;
+}
+
+.line {
+  display: block;
+  animation: line-up 1000ms var(--ease-out) calc(160ms + var(--i) * 110ms) both;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.subtitle {
+  max-width: 30rem;
+  margin-top: clamp(20px, 3.4svh, 36px);
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.55;
+  color: #c9c9cf;
+  text-wrap: pretty;
+  animation: rise 800ms var(--ease-out) 620ms both;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+  margin-top: clamp(24px, 4svh, 40px);
+  animation: rise 800ms var(--ease-out) 760ms both;
+}
+
+.handle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-2);
+  transition:
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .handle:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+}
+
+/* Indicação de rolagem */
+.scroll {
+  position: absolute;
+  left: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: fade-in 800ms ease 1100ms both;
+}
+
+.scrollLine {
+  position: relative;
+  width: 1px;
+  height: 52px;
+  background: var(--line-2);
+  overflow: hidden;
+}
+
+.scrollLine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translate3d(0, -100%, 0);
+  animation: scroll-hint 2200ms var(--ease-in-out) 1400ms 4;
+}
+
+@keyframes media-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-hint {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  60%,
+  100% {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@media (max-width: 899px) {
+  .mediaArt {
+    right: -32%;
+    width: 120%;
+    top: 6%;
+    bottom: auto;
+    height: 62%;
+    opacity: 0;
+  }
+
+  .title {
+    font-size: clamp(2.7rem, min(11.6vw, 14svh), 6.5rem);
+  }
+
+  .content {
+    justify-content: flex-end;
+    padding-bottom: 104px;
+  }
+
+  .scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .content {
+    padding-bottom: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mediaArt,
+  .mediaFull,
+  .line,
+  .eyebrow,
+  .subtitle,
+  .actions,
+  .scroll {
+    animation-name: fade-in;
+    animation-duration: 500ms;
+    animation-delay: 0ms;
+  }
+
+  .scrollLine::after {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Desktop: ancora a foto no topo para não cortar a cabeça e os ombros */
+@media (min-width: 900px) {
+  .slot img {
+    object-position: center top;
+  }
+}

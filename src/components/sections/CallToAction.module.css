@@ -1,0 +1,92 @@
+.cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+/* Arte ao fundo, discreta, sangrando para fora do lado direito */
+.art {
+  position: absolute;
+  top: 0;
+  right: -10%;
+  bottom: 0;
+  width: 60%;
+  z-index: -1;
+  opacity: 0.55;
+}
+
+.art svg {
+  position: absolute;
+  inset: 0;
+}
+
+.title {
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 9.4vw, 8.4rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.footer {
+  display: grid;
+  gap: 32px;
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.text {
+  max-width: 28rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  color: #c4c4ca;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+}
+
+.phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-2);
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .phone:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+}
+
+@media (max-width: 899px) {
+  .art {
+    right: -40%;
+    width: 120%;
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 520px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .phone {
+    justify-content: center;
+    border-bottom: 0;
+  }
+}

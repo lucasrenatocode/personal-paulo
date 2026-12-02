@@ -1,0 +1,20 @@
+.reveal {
+  transition:
+    opacity 800ms var(--ease-out) var(--d, 0ms),
+    transform 800ms var(--ease-out) var(--d, 0ms);
+}
+
+:global(.js) .reveal:not(.shown) {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: opacity 400ms ease;
+  }
+
+  :global(.js) .reveal:not(.shown) {
+    transform: none;
+  }
+}

@@ -1,0 +1,81 @@
+.footer {
+  padding-block: clamp(56px, 8vw, 96px) 32px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.top {
+  display: grid;
+  gap: 48px;
+  padding-bottom: 56px;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.name span {
+  color: var(--muted);
+}
+
+.role {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.colTitle {
+  margin-bottom: 18px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.col ul {
+  display: grid;
+  gap: 4px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text);
+  transition: color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--accent);
+  }
+}
+
+.legal {
+  padding-top: 28px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 760px) {
+  .top {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 64px;
+  }
+}
+
+@media (max-width: 899px) {
+  .footer {
+    padding-bottom: 96px;
+  }
+}

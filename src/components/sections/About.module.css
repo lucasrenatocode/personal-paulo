@@ -1,0 +1,105 @@
+.about {
+  background: var(--bg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.figure {
+  position: relative;
+  max-width: 460px;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  transform: translate(18px, 18px);
+  border: 1px solid var(--line-2);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+.initials {
+  position: absolute;
+  left: -2px;
+  bottom: -28px;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 13vw, 9rem);
+  font-weight: 800;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+  pointer-events: none;
+}
+
+.title {
+  font-size: clamp(3.2rem, 8vw, 7rem);
+}
+
+.lead {
+  margin-top: 28px;
+}
+
+.body {
+  max-width: 34rem;
+  margin-top: 18px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.facts {
+  display: grid;
+  gap: 0;
+  max-width: 34rem;
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fact dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fact dd {
+  margin: 0;
+}
+
+.cta {
+  margin-top: 40px;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(56px, 8vw, 120px);
+  }
+
+  .figure {
+    max-width: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .figure {
+    margin-right: 18px;
+    margin-bottom: 36px;
+  }
+}
