@@ -270,9 +270,22 @@
   }
 }
 
-/* Desktop: ancora a foto no topo para não cortar a cabeça e os ombros */
+/* Desktop com foto real: a foto ocupa só o lado direito e se dissolve no fundo
+   escuro, assim o texto fica à esquerda e a pessoa aparece inteira, sem brigar com o título. */
 @media (min-width: 900px) {
+  .mediaFull {
+    left: 34%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+  }
+
   .slot img {
-    object-position: center top;
+    object-position: 50% 12%;
+  }
+
+  .shade {
+    background:
+      linear-gradient(to top, rgba(10, 10, 11, 0.8) 0%, rgba(10, 10, 11, 0) 38%),
+      linear-gradient(to bottom, rgba(10, 10, 11, 0.55) 0%, rgba(10, 10, 11, 0) 22%);
   }
 }
